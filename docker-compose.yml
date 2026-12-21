@@ -1,0 +1,10 @@
+services:
+  expace-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: expace-manager:latest
+    container_name: expace-manager
+    ports:
+      - "8090:80"
+    restart: unless-stopped
