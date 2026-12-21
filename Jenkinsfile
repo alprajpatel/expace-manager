@@ -5,19 +5,20 @@ pipeline {
         stage('1. Checkout') {
             steps {
                 checkout scm
-                echo 'Code pulled from GitHub successfully!'
+                sh 'pwd && ls -la'
             }
         }
 
-        stage('2. Build Image') {
+        stage('2. Verify Project Files') {
             steps {
-                sh 'docker compose build'
+                sh 'test -f Dockerfile && test -f docker-compose.yml && test -f package.json'
+                echo 'Docker and Vite project files are present.'
             }
         }
 
-        stage('3. Deploy App') {
+        stage('3. Manual Deploy Note') {
             steps {
-                sh 'docker compose up -d --remove-orphans'
+                echo 'Run docker compose up -d --build on Windows PowerShell for this learning run.'
             }
         }
     }
