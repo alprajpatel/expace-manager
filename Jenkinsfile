@@ -2,31 +2,23 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
+        stage('1. Checkout') {
             steps {
                 checkout scm
+                echo 'Code pulled from GitHub successfully!'
             }
         }
 
-        stage('Build Image') {
+        stage('2. Build Image') {
             steps {
                 bat 'docker compose build'
             }
         }
 
-        stage('Deploy Container') {
+        stage('3. Deploy App') {
             steps {
                 bat 'docker compose up -d --remove-orphans'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'expace-manager built and deployed successfully!'
-        }
-        failure {
-            echo 'Build failed. Check Console Output for details.'
         }
     }
 }
