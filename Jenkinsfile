@@ -11,13 +11,13 @@ pipeline {
 
         stage('2. Build Image') {
             steps {
-                bat 'docker compose build'
+                sh 'docker compose build'
             }
         }
 
         stage('3. Deploy App') {
             steps {
-                bat 'docker compose up -d --remove-orphans'
+                sh 'docker compose up -d --remove-orphans'
             }
         }
     }
