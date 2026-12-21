@@ -8,22 +8,25 @@ pipeline {
             }
         }
 
-        stage('Build & Test') {
+        stage('Build Image') {
             steps {
-                sh 'docker compose build'
+                bat 'docker compose build'
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy Container') {
             steps {
-                sh 'docker compose up -d --remove-orphans'
+                bat 'docker compose up -d --remove-orphans'
             }
         }
     }
 
     post {
+        success {
+            echo 'expace-manager built and deployed successfully!'
+        }
         failure {
-            echo 'Pipeline failed. Check Console Output and docker compose logs.'
+            echo 'Build failed. Check Console Output for details.'
         }
     }
 }
